@@ -101,6 +101,10 @@ function nonAuthServerError(error: AcpAgentError): boolean {
 
 export const KIRO_ACP_DIALECT: AcpDialect = {
   normalizeToolUpdate,
+  // V3 reports no model option until a write, and its session/set_model is unsupported.
+  modelConfigId: 'model',
+  requiresModelWrite: true,
+  refusesEffortWhenAbsent: true,
   notification: contextUsage,
   nonAuthServerError,
   reopenRefusedKeepSession: nonAuthServerError,

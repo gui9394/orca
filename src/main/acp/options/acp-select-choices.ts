@@ -6,6 +6,7 @@ import {
   type SessionModelState
 } from '../generated/acp-protocol.generated'
 import type { AcpDialect } from '../acp-dialects/acp-dialect'
+import type { AcpOptionWrite } from './acp-option-write-resolution'
 import { isAgentSessionInteractionMode } from '../../../shared/agent-session/options/permissions/agent-session-interaction-mode'
 
 type SelectOption = Extract<SessionConfigOption, { type: 'select' }>
@@ -131,4 +132,20 @@ export function acpInteractionModeValue(
     acpSelectChoices(modeOption).some((choice) => choice.value === native)
     ? native
     : null
+}
+
+/** Selects a model through its config option, else the model setter, else the dialect's fixed config id. */
+export function acpModelWrite(
+  dialect: Pick<AcpDialect, 'modelConfigId'>,
+  option: SelectOption | null,
+  models: SessionModelState | null,
+  modelId: string
+): AcpOptionWrite | null {
+  return option
+    ? { method: 'config', configId: option.id, value: modelId }
+    : models
+      ? { method: 'model', modelId }
+      : dialect.modelConfigId
+        ? { method: 'config', configId: dialect.modelConfigId, value: modelId }
+        : null
 }

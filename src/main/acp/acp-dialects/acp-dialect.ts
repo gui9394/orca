@@ -22,8 +22,8 @@ import type { AcpIdleWorkChange } from '../timeline/acp-idle-work'
 import type { AcpAgentError } from '../transport/acp-errors'
 import type { AcpProtocolDialect } from '../protocol/acp-session-runtime-options'
 import type { AcpHiddenCommands } from './acp-context-report-dialect'
+import type { AcpSessionReportDialect } from './acp-model-options-dialect'
 import type { AcpSessionSteering } from './acp-steering-dialect'
-import type { AcpUpdateNormalization } from './acp-update-normalization-dialect'
 import type { AcpAgentTaskKill, AcpBackgroundTaskStop } from './acp-background-task-kill-dialect'
 import type {
   StructuredAgentListedSelection,
@@ -232,7 +232,7 @@ export type AcpListedChatModel = {
   thinking: 'true' | 'false'
 }
 
-type AcpDialectBase = AcpHiddenCommands & AcpProtocolDialect & AcpUpdateNormalization
+type AcpDialectBase = AcpHiddenCommands & AcpProtocolDialect & AcpSessionReportDialect
 
 /** Hooks interpret extensions; lifecycle and row identity stay shared. */
 export type AcpDialect = AcpDialectBase & {
@@ -244,8 +244,6 @@ export type AcpDialect = AcpDialectBase & {
   effortChangesModel?: true
   /** Until its first model write, a new or loaded session can report another chat's last pick. */
   pinInitialModel?: true
-  /** The reported model can differ from execution until a native setter confirms it. */
-  requiresModelWrite?: true
   /** An open that lists no models cannot run a prompt. */
   needsModelList?: true
   /** User-facing detail when `needsModelList` rejects an open with no models. */

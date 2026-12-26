@@ -2,6 +2,7 @@ import {
   acpEffortOption,
   acpInteractionModeValue,
   acpListedModels,
+  acpModelWrite,
   acpSelectByCategory,
   acpSelectChoices
 } from './acp-select-choices'
@@ -56,12 +57,7 @@ export function resolveAcpOptionWrite(
       (families && option && models && !rawModels.some(({ id }) => id === value)
         ? groupedFamilySelector(families, value, option, models)
         : null)
-    const model = resolved ?? acpChatModel(dialect, value, option)
-    return option
-      ? { method: 'config', configId: option.id, value: model }
-      : models
-        ? { method: 'model', modelId: model }
-        : null
+    return acpModelWrite(dialect, option, models, resolved ?? acpChatModel(dialect, value, option))
   }
   if (key === 'effort') {
     const option = acpEffortOption(configOptions)

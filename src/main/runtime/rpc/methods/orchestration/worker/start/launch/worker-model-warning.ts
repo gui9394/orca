@@ -49,7 +49,7 @@ export function formatWorkerModelNotFoundWarning(
     : `${agentName} could not ${verb} the selected model. The user may need to update their ${agentName} CLI.`
 }
 
-function readPreambleRejectionData(data: unknown): PreambleRejectionData {
+export function readPreambleRejectionData(data: unknown): PreambleRejectionData {
   if (typeof data !== 'object' || data === null || Array.isArray(data)) {
     return {}
   }

@@ -41,6 +41,7 @@ type WorkerStartFailureArgs = {
   launch: OrchestrationWorkerLaunchReceipt
   mode: WorkerStartModeReceipt
   warning?: string
+  effects?: WorkerEffect[]
 }
 
 /** A worker report settles the Task; that proves the start, so older callers still see 'ready'. */
@@ -88,7 +89,9 @@ export async function failWorkerStartWithReceipt(args: WorkerStartFailureArgs): 
       runtime: args.runtime,
       structuredSession: args.structuredSession,
       dispatchId: args.dispatchId,
-      error: args.error
+      error: args.error,
+      effects: args.effects,
+      launch: args.launch
     })
   }
 }

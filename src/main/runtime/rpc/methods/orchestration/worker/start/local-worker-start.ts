@@ -142,6 +142,7 @@ export async function startLocalWorker(args: LocalWorkerStartRequest): Promise<u
       setup: placed?.setupReceipt ?? EXISTING_WORKTREE_SETUP,
       launch: placed?.launch ?? launch.receipt,
       mode,
+      effects,
       warning: joinWorkerStartWarnings(retryLaunchWarning, placed?.warning)
     })
   const recordOutcome = (outcome: unknown): void => {

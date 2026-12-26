@@ -162,7 +162,11 @@ export function acpVariantModelEfforts(
 export function acpEffortAvailability(
   dialect: Pick<
     AcpDialect,
-    'clampsUnlistedEffort' | 'invalidOptionValue' | 'modelVariantFamilies' | 'wireEffortValue'
+    | 'clampsUnlistedEffort'
+    | 'invalidOptionValue'
+    | 'modelVariantFamilies'
+    | 'refusesEffortWhenAbsent'
+    | 'wireEffortValue'
   >,
   configOptions: readonly SessionConfigOption[],
   state: SessionModelState | null,
@@ -178,7 +182,10 @@ export function acpEffortAvailability(
   }
   const variant = acpVariantModelEfforts(dialect, configOptions, state)
   if (!variant) {
-    return { offers: false, refuses: false }
+    return {
+      offers: false,
+      refuses: dialect.refusesEffortWhenAbsent === true
+    }
   }
   const offers = variant.efforts.some((choice) => choice.value === value)
   return { offers, refuses: !offers }
